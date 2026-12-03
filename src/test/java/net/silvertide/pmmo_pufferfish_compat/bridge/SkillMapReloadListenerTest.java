@@ -3,6 +3,8 @@ package net.silvertide.pmmo_pufferfish_compat.bridge;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import net.minecraft.resources.ResourceLocation;
+import net.silvertide.pmmo_pufferfish_compat.config.SkillMap;
+import net.silvertide.pmmo_pufferfish_compat.config.SkillMapReloadListener;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

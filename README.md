@@ -1,25 +1,45 @@
+# Project MMO: Pufferfish Compat
 
-Installation information
-=======
+Turns Project MMO skill levels into spendable points in Pufferfish Skills categories.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Skill map
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+Datapack JSON at `data/<namespace>/pmmo_pufferfish_compat/skill_map/<name>.json`:
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+```json
+{
+  "pmmo_skill": "mining",
+  "awards": [
+    {
+      "skill_category": "my_pack:mining_tree",
+      "skill_points": 1,
+      "every_x_pmmo_levels": 5,
+      "starting_pmmo_level": 5,
+      "max_skill_points": 20,
+      "reconcile": "strict",
+      "lock_category_at_zero": false
+    }
+  ]
+}
+```
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+| Field | Default | Meaning |
+|---|---|---|
+| `skill_category` | required | Pufferfish category id to grant points in. |
+| `skill_points` | `1` | Points per milestone. |
+| `every_x_pmmo_levels` | `1` | PMMO levels between milestones. |
+| `starting_pmmo_level` | `1` | PMMO level of the first milestone. |
+| `max_skill_points` | unbounded | Cap on points this award grants. |
+| `reconcile` | `strict` | How drift is corrected on login, reload, `/pmmopufferfish resync` and class changes: `none`, `additive`, `trim_unspent`, `strict`. |
+| `lock_category_at_zero` | `false` | When `true`, the category (and its tab) is unlocked while this award grants more than 0 points, and locked once the category has 0 points from every source. Pair with `unlocked_by_default: false` in the Pufferfish category to hide a tree until it is earned. With `reconcile: none` it only updates on PMMO level changes, not on login, resync or class changes. |
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## PMMO Classes (optional)
+
+With PMMO Classes 2.1.0+ installed, gaining, leveling or losing a class (including ascended classes and
+cascaded removals) reconciles that class's PMMO skill immediately. Without it, nothing changes.
+
+A class's PMMO skill is the class id's path (`my_pack:knight` → `knight`), and like any mapped skill it must be
+listed in PMMO's skills config (`data/pmmo/config/skills.json`), or the mapping is dropped at load with an
+"unknown PMMO skill" warning. That file replaces PMMO's built-in skill list rather than adding to it, so list every
+skill your pack uses.
+

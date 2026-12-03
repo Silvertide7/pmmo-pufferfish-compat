@@ -1,4 +1,4 @@
-package net.silvertide.pmmo_pufferfish_compat.bridge;
+package net.silvertide.pmmo_pufferfish_compat.utility;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;

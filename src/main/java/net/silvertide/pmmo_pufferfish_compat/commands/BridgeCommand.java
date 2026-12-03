@@ -1,4 +1,4 @@
-package net.silvertide.pmmo_pufferfish_compat.bridge;
+package net.silvertide.pmmo_pufferfish_compat.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -8,6 +8,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconciler;
 
 import java.util.Collection;
 

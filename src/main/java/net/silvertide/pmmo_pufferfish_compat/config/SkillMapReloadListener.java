@@ -1,4 +1,4 @@
-package net.silvertide.pmmo_pufferfish_compat.bridge;
+package net.silvertide.pmmo_pufferfish_compat.config;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -40,7 +40,11 @@ public final class SkillMapReloadListener extends SimpleJsonResourceReloadListen
         return current;
     }
 
-    static SkillMap parseEntries(Map<ResourceLocation, JsonElement> entries, BiConsumer<ResourceLocation, String> onError) {
+    public void installSkillMap(SkillMap skillMap) {
+        this.current = skillMap;
+    }
+
+    public static SkillMap parseEntries(Map<ResourceLocation, JsonElement> entries, BiConsumer<ResourceLocation, String> onError) {
         List<SkillMapping> parsed = new ArrayList<>(entries.size());
         for (Map.Entry<ResourceLocation, JsonElement> entry : entries.entrySet()) {
             ResourceLocation source = entry.getKey();

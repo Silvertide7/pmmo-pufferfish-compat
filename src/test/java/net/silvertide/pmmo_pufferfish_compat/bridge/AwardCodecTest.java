@@ -5,11 +5,15 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
+import net.silvertide.pmmo_pufferfish_compat.config.Award;
+import net.silvertide.pmmo_pufferfish_compat.config.SkillMapping;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconcile;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AwardCodecTest {
@@ -39,7 +43,16 @@ class AwardCodecTest {
         assertEquals(1, a.everyXPmmoLevels());
         assertEquals(1, a.startingPmmoLevel());
         assertEquals(Award.UNBOUNDED, a.maxSkillPoints());
-        assertEquals(Reconcile.ADDITIVE, a.reconcile());
+        assertEquals(Reconcile.STRICT, a.reconcile());
+        assertFalse(a.lockCategoryAtZero());
+    }
+
+    @Test
+    void parsesLockCategoryAtZero() {
+        Award a = parseAward("""
+                { "skill_category": "t:t", "lock_category_at_zero": true }
+                """);
+        assertTrue(a.lockCategoryAtZero());
     }
 
     @Test
@@ -155,7 +168,7 @@ class AwardCodecTest {
     void awardCodecRoundTripPreservesAllFields() {
         Award original = new Award(
                 ResourceLocation.fromNamespaceAndPath("pack", "mining_tree"),
-                3, 5, 10, 50, Reconcile.STRICT);
+                3, 5, 10, 50, Reconcile.STRICT, true);
         JsonElement encoded = Award.CODEC.encodeStart(JsonOps.INSTANCE, original).getOrThrow();
         Award decoded = Award.CODEC.parse(JsonOps.INSTANCE, encoded).getOrThrow();
         assertEquals(original, decoded);

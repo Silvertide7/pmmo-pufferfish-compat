@@ -1,6 +1,10 @@
 package net.silvertide.pmmo_pufferfish_compat.bridge;
 
 import net.minecraft.resources.ResourceLocation;
+import net.silvertide.pmmo_pufferfish_compat.config.Award;
+import net.silvertide.pmmo_pufferfish_compat.config.SkillMap;
+import net.silvertide.pmmo_pufferfish_compat.config.SkillMapping;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconcile;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

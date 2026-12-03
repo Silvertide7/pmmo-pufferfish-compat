@@ -1,4 +1,4 @@
-package net.silvertide.pmmo_pufferfish_compat.bridge;
+package net.silvertide.pmmo_pufferfish_compat.config;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

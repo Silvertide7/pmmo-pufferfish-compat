@@ -15,7 +15,7 @@ loaderVersion="${loader_version_range}" #mandatory
 license="${mod_license}"
 
 # A URL to refer people to when problems occur with this mod
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/" #optional
+issueTrackerURL="https://github.com/Silvertide7/pmmo-pufferfish-compat/issues"
 
 # A list of mods - how many allowed here is determined by the individual mod loader
 [[mods]] #mandatory
@@ -28,6 +28,9 @@ version="${mod_version}" #mandatory
 
 # A display name for the mod
 displayName="${mod_name}" #mandatory
+
+# Lets clients without the mod join servers that have it. The mod has zero client-side behavior.
+displayTest="IGNORE_ALL_VERSION"
 
 # A URL to query for updates for this mod. See the JSON update specification https://docs.neoforged.net/docs/misc/updatechecker/
 #updateJSONURL="https://change.me.example.invalid/updates.json" #optional
@@ -42,11 +45,11 @@ displayName="${mod_name}" #mandatory
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+authors="Silvertide"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+Turns Project MMO skill levels into spendable points in Pufferfish Skills trees. Configured via datapack JSON, with reconcile modes for drift handling and coexistence with other point sources.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -100,6 +103,13 @@ Example mod description.
     type="required"
     versionRange="[0.17.3,)"
     ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="pmmo_classes"
+    type="optional"
+    versionRange="[2.1.0,)"
+    ordering="NONE"
     side="BOTH"
 
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares

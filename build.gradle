@@ -131,6 +131,10 @@ configurations {
 dependencies {
     implementation "curse.maven:pmmo-353935:${pmmo_version}"
     implementation "curse.maven:puffish-skills-835091:${pufferfish_version}"
+    // Soft dependency: compiled against and loaded in dev runs, never shipped or required
+    compileOnly "curse.maven:pmmo-classes-1201414:${pmmo_classes_version}"
+    localRuntime "curse.maven:pmmo-classes-1201414:${pmmo_classes_version}"
+    localRuntime "curse.maven:skill-books-908049:${pmmo_skill_books_version}"
 
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'

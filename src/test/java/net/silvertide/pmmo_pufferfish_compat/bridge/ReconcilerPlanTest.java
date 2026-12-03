@@ -1,6 +1,8 @@
 package net.silvertide.pmmo_pufferfish_compat.bridge;
 
-import net.silvertide.pmmo_pufferfish_compat.bridge.Reconciler.Plan;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconcile;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconciler;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconciler.Plan;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -85,6 +87,16 @@ class ReconcilerPlanTest {
     void negativeDeltaTrimUnspentCanGoToZero() {
         Plan p = Reconciler.plan(Reconcile.TRIM_UNSPENT, 0, 5, 0);
         assertEquals(0, p.newGranted());
+        assertFalse(p.refundSpent());
+    }
+
+    @Test
+    void negativeDeltaTrimUnspentMultiSourceDoesNotInflateOurGrant() {
+        // 5 granted by this source + 3 granted by another source = 8 spent globally.
+        // Cap newGranted at our original grant so other sources' spending doesn't
+        // get re-attributed to us.
+        Plan p = Reconciler.plan(Reconcile.TRIM_UNSPENT, 0, 5, 8);
+        assertEquals(5, p.newGranted());
         assertFalse(p.refundSpent());
     }
 

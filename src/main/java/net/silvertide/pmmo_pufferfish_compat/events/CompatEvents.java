@@ -1,4 +1,4 @@
-package net.silvertide.pmmo_pufferfish_compat.bridge;
+package net.silvertide.pmmo_pufferfish_compat.events;
 
 import harmonised.pmmo.api.events.XpEvent;
 import net.minecraft.server.MinecraftServer;
@@ -10,7 +10,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.silvertide.pmmo_pufferfish_compat.PMMOPufferfishCompat;
+import net.silvertide.pmmo_pufferfish_compat.utility.BridgeValidator;
+import net.silvertide.pmmo_pufferfish_compat.utility.Reconciler;
+import net.silvertide.pmmo_pufferfish_compat.commands.BridgeCommand;
 
 @EventBusSubscriber(modid = PMMOPufferfishCompat.MODID)
 public final class CompatEvents {
@@ -27,10 +31,16 @@ public final class CompatEvents {
     }
 
     @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        BridgeValidator.validateAndPurge(PMMOPufferfishCompat.LOGGER);
+    }
+
+    @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
-        for (ServerPlayer player : event.getRelevantPlayers().toList()) {
-            scheduleReconcile(player);
+        if (event.getPlayer() == null) {
+            BridgeValidator.validateAndPurge(PMMOPufferfishCompat.LOGGER);
         }
+        event.getRelevantPlayers().forEach(CompatEvents::scheduleReconcile);
     }
 
     private static void scheduleReconcile(ServerPlayer player) {
